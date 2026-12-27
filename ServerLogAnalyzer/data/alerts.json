@@ -1,0 +1,1159 @@
+[
+  {
+    "alert_id": "alr-00001",
+    "ts": 1798396187.787,
+    "time": "2026-12-27T18:29:47+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "24.46.165.42",
+    "ips": [
+      "24.46.165.42"
+    ],
+    "message": "9 failed logins from 24.46.165.42 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 9,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00002",
+    "ts": 1798396210.756,
+    "time": "2026-12-27T18:30:10+00:00",
+    "type": "suspicious_ip",
+    "severity": "critical",
+    "key": "178.2.115.118",
+    "ips": [
+      "178.2.115.118"
+    ],
+    "message": "Suspicious IP 178.2.115.118 (score 5: attack_tool_user_agent)",
+    "details": {
+      "score": 5,
+      "reasons": [
+        "attack_tool_user_agent"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 2,
+      "distinct_paths": 2,
+      "probes_403_404": 2,
+      "requests_10s": 2
+    }
+  },
+  {
+    "alert_id": "alr-00003",
+    "ts": 1798396233.037,
+    "time": "2026-12-27T18:30:33+00:00",
+    "type": "http_errors",
+    "severity": "warning",
+    "key": "/search",
+    "ips": [],
+    "message": "Server errors surging (16% of requests); 67 on route /search",
+    "details": {
+      "server_errors": 81,
+      "server_error_ratio": 0.1585,
+      "top_route": "/search",
+      "route_errors": 67,
+      "routes": [
+        {
+          "route": "/search",
+          "server_errors": 67,
+          "share": 0.817
+        },
+        {
+          "route": "/api/users",
+          "server_errors": 3,
+          "share": 0.037
+        },
+        {
+          "route": "/api/orders",
+          "server_errors": 2,
+          "share": 0.024
+        },
+        {
+          "route": "/",
+          "server_errors": 2,
+          "share": 0.024
+        },
+        {
+          "route": "/login",
+          "server_errors": 2,
+          "share": 0.024
+        }
+      ],
+      "rule": "ratio",
+      "baseline_5xx_per_s": 0.0
+    }
+  },
+  {
+    "alert_id": "alr-00004",
+    "ts": 1798396233.037,
+    "time": "2026-12-27T18:30:33+00:00",
+    "type": "traffic_spike",
+    "severity": "warning",
+    "key": "global",
+    "ips": [],
+    "message": "Traffic spike: 142 req/s versus a baseline of 49 \u00b1 10 req/s (2.9x)",
+    "details": {
+      "recent_rps": 142.0,
+      "baseline": 49.0,
+      "spread": 10.4,
+      "ratio": 2.9,
+      "top_sources": [
+        {
+          "ip": "84.226.95.246",
+          "requests_10s": 12,
+          "share": 0.0171,
+          "suspicious": false
+        },
+        {
+          "ip": "162.151.29.50",
+          "requests_10s": 12,
+          "share": 0.0171,
+          "suspicious": false
+        },
+        {
+          "ip": "134.20.237.240",
+          "requests_10s": 12,
+          "share": 0.0171,
+          "suspicious": false
+        }
+      ]
+    }
+  },
+  {
+    "alert_id": "alr-00005",
+    "ts": 1798396234.665,
+    "time": "2026-12-27T18:30:34+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "134.20.237.240",
+    "ips": [
+      "134.20.237.240"
+    ],
+    "message": "Suspicious IP 134.20.237.240 (score 4: request_rate_outlier)",
+    "details": {
+      "score": 4,
+      "reasons": [
+        "request_rate_outlier"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 0,
+      "distinct_paths": 0,
+      "probes_403_404": 0,
+      "requests_10s": 31
+    }
+  },
+  {
+    "alert_id": "alr-00006",
+    "ts": 1798396235.702,
+    "time": "2026-12-27T18:30:35+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "cluster-6",
+    "ips": [
+      "110.239.2.225",
+      "113.192.148.214",
+      "132.209.186.115",
+      "143.96.165.184",
+      "144.12.126.180",
+      "159.20.184.120",
+      "162.151.29.50",
+      "168.130.18.206",
+      "180.90.170.122",
+      "208.133.152.57",
+      "209.188.4.74",
+      "71.30.169.231",
+      "84.226.95.246"
+    ],
+    "message": "13 suspicious IPs acting together (request_rate_outlier: 13)",
+    "details": {
+      "ip_count": 13,
+      "reasons": {
+        "request_rate_outlier": 13
+      },
+      "sample": [
+        {
+          "ip": "110.239.2.225",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 31,
+          "last_seen": 1798396235.576
+        },
+        {
+          "ip": "113.192.148.214",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 36,
+          "last_seen": 1798396235.344
+        },
+        {
+          "ip": "132.209.186.115",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 34,
+          "last_seen": 1798396235.44
+        },
+        {
+          "ip": "143.96.165.184",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 32,
+          "last_seen": 1798396235.673
+        },
+        {
+          "ip": "144.12.126.180",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 34,
+          "last_seen": 1798396235.625
+        }
+      ]
+    }
+  },
+  {
+    "alert_id": "alr-00007",
+    "ts": 1798396240.861,
+    "time": "2026-12-27T18:30:40+00:00",
+    "type": "suspicious_ip",
+    "severity": "critical",
+    "key": "218.198.158.216",
+    "ips": [
+      "218.198.158.216"
+    ],
+    "message": "Suspicious IP 218.198.158.216 (score 5: attack_tool_user_agent)",
+    "details": {
+      "score": 5,
+      "reasons": [
+        "attack_tool_user_agent"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 1,
+      "distinct_paths": 1,
+      "probes_403_404": 1,
+      "requests_10s": 1
+    }
+  },
+  {
+    "alert_id": "alr-00008",
+    "ts": 1798396252.221,
+    "time": "2026-12-27T18:30:52+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "176.157.167.51",
+    "ips": [
+      "176.157.167.51"
+    ],
+    "message": "9 failed logins from 176.157.167.51 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 9,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00009",
+    "ts": 1798396253.347,
+    "time": "2026-12-27T18:30:53+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "158.73.139.33",
+    "ips": [
+      "158.73.139.33"
+    ],
+    "message": "14 failed logins from 158.73.139.33 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 14,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00010",
+    "ts": 1798396253.347,
+    "time": "2026-12-27T18:30:53+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "144.80.192.11",
+    "ips": [
+      "144.80.192.11"
+    ],
+    "message": "12 failed logins from 144.80.192.11 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 12,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00011",
+    "ts": 1798396259.547,
+    "time": "2026-12-27T18:30:59+00:00",
+    "type": "suspicious_ip",
+    "severity": "critical",
+    "key": "216.94.65.214",
+    "ips": [
+      "216.94.65.214"
+    ],
+    "message": "Suspicious IP 216.94.65.214 (score 12: suspicious_paths, attack_tool_user_agent, probing_403_404)",
+    "details": {
+      "score": 12,
+      "reasons": [
+        "suspicious_paths",
+        "attack_tool_user_agent",
+        "probing_403_404"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 13,
+      "distinct_paths": 9,
+      "probes_403_404": 12,
+      "requests_10s": 13
+    }
+  },
+  {
+    "alert_id": "alr-00012",
+    "ts": 1798396283.066,
+    "time": "2026-12-27T18:31:23+00:00",
+    "type": "http_errors",
+    "severity": "warning",
+    "key": "/",
+    "ips": [],
+    "message": "Server errors surging (8% of requests); 28 on route /",
+    "details": {
+      "server_errors": 29,
+      "server_error_ratio": 0.0797,
+      "top_route": "/",
+      "route_errors": 28,
+      "routes": [
+        {
+          "route": "/",
+          "server_errors": 28,
+          "share": 0.8
+        },
+        {
+          "route": "/api/users",
+          "server_errors": 1,
+          "share": 0.029
+        },
+        {
+          "route": "/login",
+          "server_errors": 1,
+          "share": 0.029
+        },
+        {
+          "route": "/checkout",
+          "server_errors": 1,
+          "share": 0.029
+        },
+        {
+          "route": "/home",
+          "server_errors": 1,
+          "share": 0.029
+        }
+      ],
+      "rule": "ratio",
+      "baseline_5xx_per_s": 0.0
+    }
+  },
+  {
+    "alert_id": "alr-00013",
+    "ts": 1798396284.016,
+    "time": "2026-12-27T18:31:24+00:00",
+    "type": "traffic_spike",
+    "severity": "warning",
+    "key": "global",
+    "ips": [],
+    "message": "Traffic spike: 183 req/s versus a baseline of 62 \u00b1 17 req/s (3.0x)",
+    "details": {
+      "recent_rps": 183.0,
+      "baseline": 62.0,
+      "spread": 17.0,
+      "ratio": 2.95,
+      "top_sources": [
+        {
+          "ip": "184.252.61.195",
+          "requests_10s": 16,
+          "share": 0.0185,
+          "suspicious": false
+        },
+        {
+          "ip": "114.130.6.107",
+          "requests_10s": 12,
+          "share": 0.0139,
+          "suspicious": false
+        },
+        {
+          "ip": "211.6.37.147",
+          "requests_10s": 12,
+          "share": 0.0139,
+          "suspicious": false
+        }
+      ]
+    }
+  },
+  {
+    "alert_id": "alr-00014",
+    "ts": 1798396286.632,
+    "time": "2026-12-27T18:31:26+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "120.233.5.63",
+    "ips": [
+      "120.233.5.63"
+    ],
+    "message": "Suspicious IP 120.233.5.63 (score 4: request_rate_outlier)",
+    "details": {
+      "score": 4,
+      "reasons": [
+        "request_rate_outlier"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 0,
+      "distinct_paths": 0,
+      "probes_403_404": 0,
+      "requests_10s": 38
+    }
+  },
+  {
+    "alert_id": "alr-00015",
+    "ts": 1798396286.632,
+    "time": "2026-12-27T18:31:26+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "184.252.61.195",
+    "ips": [
+      "184.252.61.195"
+    ],
+    "message": "Suspicious IP 184.252.61.195 (score 4: request_rate_outlier)",
+    "details": {
+      "score": 4,
+      "reasons": [
+        "request_rate_outlier"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 0,
+      "distinct_paths": 0,
+      "probes_403_404": 0,
+      "requests_10s": 30
+    }
+  },
+  {
+    "alert_id": "alr-00016",
+    "ts": 1798396286.632,
+    "time": "2026-12-27T18:31:26+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "211.6.37.147",
+    "ips": [
+      "211.6.37.147"
+    ],
+    "message": "Suspicious IP 211.6.37.147 (score 4: request_rate_outlier)",
+    "details": {
+      "score": 4,
+      "reasons": [
+        "request_rate_outlier"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 0,
+      "distinct_paths": 0,
+      "probes_403_404": 0,
+      "requests_10s": 32
+    }
+  },
+  {
+    "alert_id": "alr-00017",
+    "ts": 1798396287.658,
+    "time": "2026-12-27T18:31:27+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "cluster-17",
+    "ips": [
+      "102.125.161.85",
+      "115.238.129.20",
+      "145.179.83.200",
+      "151.20.133.231",
+      "173.26.237.53",
+      "177.237.84.129",
+      "18.241.184.167",
+      "192.193.137.101",
+      "195.179.219.10",
+      "195.32.153.132",
+      "196.59.94.88",
+      "197.60.115.215",
+      "202.44.101.26",
+      "56.105.229.112",
+      "56.252.11.251",
+      "91.87.133.203"
+    ],
+    "message": "16 suspicious IPs acting together (request_rate_outlier: 16)",
+    "details": {
+      "ip_count": 16,
+      "reasons": {
+        "request_rate_outlier": 16
+      },
+      "sample": [
+        {
+          "ip": "102.125.161.85",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 31,
+          "last_seen": 1798396287.336
+        },
+        {
+          "ip": "115.238.129.20",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 32,
+          "last_seen": 1798396286.349
+        },
+        {
+          "ip": "145.179.83.200",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 30,
+          "last_seen": 1798396286.713
+        },
+        {
+          "ip": "151.20.133.231",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 34,
+          "last_seen": 1798396287.555
+        },
+        {
+          "ip": "173.26.237.53",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 34,
+          "last_seen": 1798396287.622
+        }
+      ]
+    }
+  },
+  {
+    "alert_id": "alr-00018",
+    "ts": 1798396295.008,
+    "time": "2026-12-27T18:31:35+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "138.7.66.2",
+    "ips": [
+      "138.7.66.2"
+    ],
+    "message": "8 failed logins from 138.7.66.2 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 8,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00019",
+    "ts": 1798396295.035,
+    "time": "2026-12-27T18:31:35+00:00",
+    "type": "http_errors",
+    "severity": "warning",
+    "key": "/checkout",
+    "ips": [],
+    "message": "Server errors surging (18% of requests); 50 on route /checkout",
+    "details": {
+      "server_errors": 126,
+      "server_error_ratio": 0.176,
+      "top_route": "/checkout",
+      "route_errors": 50,
+      "routes": [
+        {
+          "route": "/",
+          "server_errors": 123,
+          "share": 0.615
+        },
+        {
+          "route": "/checkout",
+          "server_errors": 50,
+          "share": 0.25
+        },
+        {
+          "route": "/api/orders",
+          "server_errors": 5,
+          "share": 0.025
+        },
+        {
+          "route": "/api/cart/{id}",
+          "server_errors": 4,
+          "share": 0.02
+        },
+        {
+          "route": "/products",
+          "server_errors": 3,
+          "share": 0.015
+        }
+      ],
+      "rule": "ratio",
+      "baseline_5xx_per_s": 0.5
+    }
+  },
+  {
+    "alert_id": "alr-00020",
+    "ts": 1798396353.064,
+    "time": "2026-12-27T18:32:33+00:00",
+    "type": "http_errors",
+    "severity": "warning",
+    "key": "/api/orders",
+    "ips": [],
+    "message": "Server errors surging (8% of requests); 17 on route /api/orders",
+    "details": {
+      "server_errors": 17,
+      "server_error_ratio": 0.0794,
+      "top_route": "/api/orders",
+      "route_errors": 17,
+      "routes": [
+        {
+          "route": "/api/orders",
+          "server_errors": 17,
+          "share": 0.944
+        },
+        {
+          "route": "/",
+          "server_errors": 1,
+          "share": 0.056
+        }
+      ],
+      "rule": "ratio",
+      "baseline_5xx_per_s": 0.0
+    }
+  },
+  {
+    "alert_id": "alr-00021",
+    "ts": 1798396361.252,
+    "time": "2026-12-27T18:32:41+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "cluster-21",
+    "ips": [
+      "164.127.16.198",
+      "170.72.117.78",
+      "106.151.220.97",
+      "106.25.71.190"
+    ],
+    "message": "4 suspicious IPs acting together (attack_tool_user_agent: 4, suspicious_paths: 1)",
+    "details": {
+      "ip_count": 4,
+      "reasons": {
+        "suspicious_paths": 1,
+        "attack_tool_user_agent": 4
+      },
+      "sample": [
+        {
+          "ip": "164.127.16.198",
+          "score": 9,
+          "reasons": [
+            "suspicious_paths",
+            "attack_tool_user_agent"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 3,
+          "distinct_paths": 3,
+          "probes_403_404": 3,
+          "requests_10s": 3,
+          "last_seen": 1798396361.108
+        },
+        {
+          "ip": "170.72.117.78",
+          "score": 5,
+          "reasons": [
+            "attack_tool_user_agent"
+          ],
+          "failed_logins": 3,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 3,
+          "last_seen": 1798396361.055
+        },
+        {
+          "ip": "106.151.220.97",
+          "score": 5,
+          "reasons": [
+            "attack_tool_user_agent"
+          ],
+          "failed_logins": 2,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 2,
+          "last_seen": 1798396360.999
+        },
+        {
+          "ip": "106.25.71.190",
+          "score": 5,
+          "reasons": [
+            "attack_tool_user_agent"
+          ],
+          "failed_logins": 1,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 1,
+          "last_seen": 1798396361.104
+        }
+      ]
+    }
+  },
+  {
+    "alert_id": "alr-00022",
+    "ts": 1798396362.271,
+    "time": "2026-12-27T18:32:42+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "170.72.117.78",
+    "ips": [
+      "170.72.117.78"
+    ],
+    "message": "10 failed logins from 170.72.117.78 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 10,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00023",
+    "ts": 1798396362.271,
+    "time": "2026-12-27T18:32:42+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "106.151.220.97",
+    "ips": [
+      "106.151.220.97"
+    ],
+    "message": "8 failed logins from 106.151.220.97 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 8,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00024",
+    "ts": 1798396363.297,
+    "time": "2026-12-27T18:32:43+00:00",
+    "type": "failed_logins",
+    "severity": "high",
+    "key": "106.25.71.190",
+    "ips": [
+      "106.25.71.190"
+    ],
+    "message": "15 failed logins from 106.25.71.190 in the last 60 s (threshold 8)",
+    "details": {
+      "failed_logins": 15,
+      "threshold": 8
+    }
+  },
+  {
+    "alert_id": "alr-00025",
+    "ts": 1798396377.008,
+    "time": "2026-12-27T18:32:57+00:00",
+    "type": "http_errors",
+    "severity": "warning",
+    "key": "/checkout",
+    "ips": [],
+    "message": "Server errors surging (10% of requests); 25 on route /checkout",
+    "details": {
+      "server_errors": 25,
+      "server_error_ratio": 0.1029,
+      "top_route": "/checkout",
+      "route_errors": 25,
+      "routes": [
+        {
+          "route": "/checkout",
+          "server_errors": 25,
+          "share": 0.962
+        },
+        {
+          "route": "/products",
+          "server_errors": 1,
+          "share": 0.038
+        }
+      ],
+      "rule": "ratio",
+      "baseline_5xx_per_s": 0.0
+    }
+  },
+  {
+    "alert_id": "alr-00026",
+    "ts": 1798396379.034,
+    "time": "2026-12-27T18:32:59+00:00",
+    "type": "http_errors",
+    "severity": "warning",
+    "key": "/",
+    "ips": [],
+    "message": "Server errors surging (20% of requests); 24 on route /",
+    "details": {
+      "server_errors": 84,
+      "server_error_ratio": 0.1991,
+      "top_route": "/",
+      "route_errors": 24,
+      "routes": [
+        {
+          "route": "/checkout",
+          "server_errors": 57,
+          "share": 0.633
+        },
+        {
+          "route": "/",
+          "server_errors": 24,
+          "share": 0.267
+        },
+        {
+          "route": "/health",
+          "server_errors": 2,
+          "share": 0.022
+        },
+        {
+          "route": "/login",
+          "server_errors": 1,
+          "share": 0.011
+        },
+        {
+          "route": "/api/orders",
+          "server_errors": 1,
+          "share": 0.011
+        }
+      ],
+      "rule": "ratio",
+      "baseline_5xx_per_s": 0.0
+    }
+  },
+  {
+    "alert_id": "alr-00027",
+    "ts": 1798396379.034,
+    "time": "2026-12-27T18:32:59+00:00",
+    "type": "traffic_spike",
+    "severity": "warning",
+    "key": "global",
+    "ips": [],
+    "message": "Traffic spike: 108 req/s versus a baseline of 48 \u00b1 15 req/s (2.2x)",
+    "details": {
+      "recent_rps": 107.7,
+      "baseline": 48.0,
+      "spread": 14.8,
+      "ratio": 2.24,
+      "top_sources": [
+        {
+          "ip": "55.65.63.122",
+          "requests_10s": 9,
+          "share": 0.0145,
+          "suspicious": false
+        },
+        {
+          "ip": "32.210.168.147",
+          "requests_10s": 9,
+          "share": 0.0145,
+          "suspicious": false
+        },
+        {
+          "ip": "194.19.78.59",
+          "requests_10s": 8,
+          "share": 0.0129,
+          "suspicious": false
+        }
+      ]
+    }
+  },
+  {
+    "alert_id": "alr-00028",
+    "ts": 1798396392.19,
+    "time": "2026-12-27T18:33:12+00:00",
+    "type": "suspicious_ip",
+    "severity": "critical",
+    "key": "211.45.80.233",
+    "ips": [
+      "211.45.80.233"
+    ],
+    "message": "Suspicious IP 211.45.80.233 (score 9: suspicious_paths, attack_tool_user_agent)",
+    "details": {
+      "score": 9,
+      "reasons": [
+        "suspicious_paths",
+        "attack_tool_user_agent"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 3,
+      "distinct_paths": 3,
+      "probes_403_404": 3,
+      "requests_10s": 3
+    }
+  },
+  {
+    "alert_id": "alr-00029",
+    "ts": 1798396394.445,
+    "time": "2026-12-27T18:33:14+00:00",
+    "type": "http_errors",
+    "severity": "warning",
+    "key": "/products",
+    "ips": [],
+    "message": "Server errors surging (5% of requests); 18 on route /products",
+    "details": {
+      "server_errors": 17,
+      "server_error_ratio": 0.0521,
+      "top_route": "/products",
+      "route_errors": 18,
+      "routes": [
+        {
+          "route": "/",
+          "server_errors": 39,
+          "share": 0.582
+        },
+        {
+          "route": "/products",
+          "server_errors": 18,
+          "share": 0.269
+        },
+        {
+          "route": "/api/orders",
+          "server_errors": 3,
+          "share": 0.045
+        },
+        {
+          "route": "/api/cart/{id}",
+          "server_errors": 2,
+          "share": 0.03
+        },
+        {
+          "route": "/login",
+          "server_errors": 1,
+          "share": 0.015
+        }
+      ],
+      "rule": "ratio",
+      "baseline_5xx_per_s": 1.0
+    }
+  },
+  {
+    "alert_id": "alr-00030",
+    "ts": 1798396402.526,
+    "time": "2026-12-27T18:33:22+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "141.9.114.43",
+    "ips": [
+      "141.9.114.43"
+    ],
+    "message": "Suspicious IP 141.9.114.43 (score 4: request_rate_outlier)",
+    "details": {
+      "score": 4,
+      "reasons": [
+        "request_rate_outlier"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 0,
+      "distinct_paths": 0,
+      "probes_403_404": 0,
+      "requests_10s": 30
+    }
+  },
+  {
+    "alert_id": "alr-00031",
+    "ts": 1798396402.526,
+    "time": "2026-12-27T18:33:22+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "192.151.22.125",
+    "ips": [
+      "192.151.22.125"
+    ],
+    "message": "Suspicious IP 192.151.22.125 (score 4: request_rate_outlier)",
+    "details": {
+      "score": 4,
+      "reasons": [
+        "request_rate_outlier"
+      ],
+      "failed_logins": 0,
+      "suspicious_hits": 0,
+      "distinct_paths": 0,
+      "probes_403_404": 0,
+      "requests_10s": 32
+    }
+  },
+  {
+    "alert_id": "alr-00032",
+    "ts": 1798396403.599,
+    "time": "2026-12-27T18:33:23+00:00",
+    "type": "suspicious_ip",
+    "severity": "high",
+    "key": "cluster-32",
+    "ips": [
+      "115.146.35.179",
+      "130.62.251.222",
+      "132.69.120.30",
+      "187.107.220.255",
+      "193.96.252.167",
+      "203.136.130.171",
+      "204.154.41.179",
+      "219.187.214.144",
+      "25.25.228.89"
+    ],
+    "message": "9 suspicious IPs acting together (request_rate_outlier: 9)",
+    "details": {
+      "ip_count": 9,
+      "reasons": {
+        "request_rate_outlier": 9
+      },
+      "sample": [
+        {
+          "ip": "115.146.35.179",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 35,
+          "last_seen": 1798396403.468
+        },
+        {
+          "ip": "130.62.251.222",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 31,
+          "last_seen": 1798396402.681
+        },
+        {
+          "ip": "132.69.120.30",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 33,
+          "last_seen": 1798396403.425
+        },
+        {
+          "ip": "187.107.220.255",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 32,
+          "last_seen": 1798396403.42
+        },
+        {
+          "ip": "193.96.252.167",
+          "score": 4,
+          "reasons": [
+            "request_rate_outlier"
+          ],
+          "failed_logins": 0,
+          "suspicious_hits": 0,
+          "distinct_paths": 0,
+          "probes_403_404": 0,
+          "requests_10s": 30,
+          "last_seen": 1798396403.417
+        }
+      ]
+    }
+  },
+  {
+    "alert_id": "alr-00033",
+    "ts": 1798396409.034,
+    "time": "2026-12-27T18:33:29+00:00",
+    "type": "traffic_spike",
+    "severity": "warning",
+    "key": "global",
+    "ips": [],
+    "message": "Traffic spike: 209 req/s versus a baseline of 70 \u00b1 30 req/s (3.0x)",
+    "details": {
+      "recent_rps": 209.3,
+      "baseline": 69.5,
+      "spread": 30.4,
+      "ratio": 3.01,
+      "top_sources": [
+        {
+          "ip": "192.151.22.125",
+          "requests_10s": 75,
+          "share": 0.0268,
+          "suspicious": true
+        },
+        {
+          "ip": "219.187.214.144",
+          "requests_10s": 66,
+          "share": 0.0236,
+          "suspicious": true
+        },
+        {
+          "ip": "193.96.252.167",
+          "requests_10s": 64,
+          "share": 0.0229,
+          "suspicious": true
+        }
+      ]
+    }
+  }
+]

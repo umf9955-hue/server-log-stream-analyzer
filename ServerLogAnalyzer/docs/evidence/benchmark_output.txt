@@ -1,0 +1,18 @@
+1/4 capacity: pushing a pre-generated stream through the pipeline as fast as possible ...
+    60,000 events in 0.817s -> 73,415 events/s (13.6 us/event)
+    cost per event by stage (us): {'etl': 6.7, 'sampling': 0.89, 'filtering': 2.44, 'analytics': 2.02, 'storage': 0.53}
+2/4 detection quality: deterministic simulation, many seeds, four attack types ...
+    80/80 attacks detected (recall 100%) | alert precision 100% | false-positive alerts 0 | control: 0 false alarms in 60 min of attack-free traffic
+      brute_force  20/20 detected, delay mean 0.88 s, max 1.87 s
+      scanner      20/20 detected, delay mean 0.66 s, max 1.19 s
+      ddos         20/20 detected, delay mean 1.1 s, max 2.0 s
+      error_storm  20/20 detected, delay mean 1.94 s, max 6.0 s
+3/4 realtime: threaded pipeline with 4 injected attacks per run ...
+      100 ev/s | throughput   176/s | latency p50 1.0 p95 2.1 p99 3.3 ms | overflow 0 | detected 3/4 | delay mean 1.0 s | false alerts 0
+      500 ev/s | throughput   870/s | latency p50 3.8 p95 7.1 p99 8.0 ms | overflow 0 | detected 3/4 | delay mean 0.9 s | false alerts 0
+     2000 ev/s | throughput  3485/s | latency p50 4.4 p95 8.1 p99 9.4 ms | overflow 0 | detected 4/4 | delay mean 0.9 s | false alerts 0
+4/4 overload: input 1500 ev/s, simulated slow downstream (2 ms per event), shedding on vs off ...
+    shedding_on  | lost at queue     0 | shed 10605 | throughput 1575/s | latency p95 730 ms | brute-force events retained 75/75
+    shedding_off | lost at queue  7561 | shed     0 | throughput 500/s | latency p95 7001 ms | brute-force events retained 50/50
+
+Saved to /home/claude/ServerLogAnalyzer/data/benchmark_results.json

@@ -1,0 +1,260 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "run_at": "2026-12-19T15:33:46"
+  },
+  "capacity": {
+    "events": 60000,
+    "seconds": 0.817,
+    "events_per_second": 73415,
+    "us_per_event": 13.6,
+    "stage_us_per_event": {
+      "etl": 6.7,
+      "sampling": 0.89,
+      "filtering": 2.44,
+      "analytics": 2.02,
+      "storage": 0.53
+    },
+    "etl_rejected": 665,
+    "etl_repaired": 519,
+    "retained": 59335,
+    "shed": 0
+  },
+  "detection": {
+    "runs": 20,
+    "eps_levels": [
+      50,
+      200
+    ],
+    "attacks_injected": 80,
+    "attacks_detected": 80,
+    "recall": 1.0,
+    "per_attack_type": {
+      "brute_force": {
+        "injected": 20,
+        "detected": 20,
+        "recall": 1.0,
+        "mean_delay_s": 0.88,
+        "max_delay_s": 1.87
+      },
+      "scanner": {
+        "injected": 20,
+        "detected": 20,
+        "recall": 1.0,
+        "mean_delay_s": 0.66,
+        "max_delay_s": 1.19
+      },
+      "ddos": {
+        "injected": 20,
+        "detected": 20,
+        "recall": 1.0,
+        "mean_delay_s": 1.1,
+        "max_delay_s": 2.0
+      },
+      "error_storm": {
+        "injected": 20,
+        "detected": 20,
+        "recall": 1.0,
+        "mean_delay_s": 1.94,
+        "max_delay_s": 6.0
+      }
+    },
+    "attack_alerts": 147,
+    "false_positive_alerts": 0,
+    "precision": 1.0,
+    "control_minutes": 60.0,
+    "control_false_alarms": 0
+  },
+  "realtime": [
+    {
+      "eps": 100,
+      "seconds": 38.0,
+      "events_processed": 6696,
+      "mean_throughput_eps": 176,
+      "capacity_eps": 13665,
+      "latency_ms": {
+        "mean": 1.0,
+        "p50": 1.0,
+        "p95": 2.1,
+        "p99": 3.3,
+        "max": 3.7
+      },
+      "queue_peak": 47,
+      "queue_overflow": 0,
+      "max_load_level": "normal",
+      "shed": 0,
+      "attacks_injected": 4,
+      "attacks_detected": 3,
+      "recall": 0.75,
+      "mean_delay_s": 1.0333333333333334,
+      "max_delay_s": 1.66,
+      "alerts_total": 9,
+      "false_positive_alerts": 0,
+      "precision": 1.0,
+      "per_attack": [
+        {
+          "kind": "brute_force",
+          "detected": true,
+          "delay_s": 1.12
+        },
+        {
+          "kind": "scanner",
+          "detected": true,
+          "delay_s": 0.32
+        },
+        {
+          "kind": "ddos",
+          "detected": true,
+          "delay_s": 1.66
+        },
+        {
+          "kind": "error_storm",
+          "detected": false,
+          "delay_s": null
+        }
+      ]
+    },
+    {
+      "eps": 500,
+      "seconds": 38.0,
+      "events_processed": 33065,
+      "mean_throughput_eps": 870,
+      "capacity_eps": 30218,
+      "latency_ms": {
+        "mean": 3.9,
+        "p50": 3.8,
+        "p95": 7.1,
+        "p99": 8.0,
+        "max": 66.4
+      },
+      "queue_peak": 313,
+      "queue_overflow": 0,
+      "max_load_level": "normal",
+      "shed": 0,
+      "attacks_injected": 4,
+      "attacks_detected": 3,
+      "recall": 0.75,
+      "mean_delay_s": 0.9333333333333335,
+      "max_delay_s": 1.53,
+      "alerts_total": 5,
+      "false_positive_alerts": 0,
+      "precision": 1.0,
+      "per_attack": [
+        {
+          "kind": "brute_force",
+          "detected": true,
+          "delay_s": 1.1
+        },
+        {
+          "kind": "scanner",
+          "detected": true,
+          "delay_s": 0.17
+        },
+        {
+          "kind": "ddos",
+          "detected": true,
+          "delay_s": 1.53
+        },
+        {
+          "kind": "error_storm",
+          "detected": false,
+          "delay_s": null
+        }
+      ]
+    },
+    {
+      "eps": 2000,
+      "seconds": 38.0,
+      "events_processed": 132421,
+      "mean_throughput_eps": 3485,
+      "capacity_eps": 44497,
+      "latency_ms": {
+        "mean": 4.8,
+        "p50": 4.4,
+        "p95": 8.1,
+        "p99": 9.4,
+        "max": 24.1
+      },
+      "queue_peak": 761,
+      "queue_overflow": 0,
+      "max_load_level": "normal",
+      "shed": 0,
+      "attacks_injected": 4,
+      "attacks_detected": 4,
+      "recall": 1.0,
+      "mean_delay_s": 0.8624999999999999,
+      "max_delay_s": 1.45,
+      "alerts_total": 6,
+      "false_positive_alerts": 0,
+      "precision": 1.0,
+      "per_attack": [
+        {
+          "kind": "brute_force",
+          "detected": true,
+          "delay_s": 1.18
+        },
+        {
+          "kind": "scanner",
+          "detected": true,
+          "delay_s": 0.37
+        },
+        {
+          "kind": "ddos",
+          "detected": true,
+          "delay_s": 1.45
+        },
+        {
+          "kind": "error_storm",
+          "detected": true,
+          "delay_s": 0.45
+        }
+      ]
+    }
+  ],
+  "overload": {
+    "shedding_on": {
+      "arrival_eps": 1500,
+      "processor_capacity_eps_without_shedding": 500,
+      "events_received": 15529,
+      "events_lost_at_queue": 0,
+      "events_shed": 10605,
+      "events_processed_fully": 4885,
+      "throughput_eps": 1575,
+      "latency_ms": {
+        "mean": 402,
+        "p50": 394,
+        "p95": 730,
+        "p99": 842,
+        "max": 866
+      },
+      "max_load_level": "overload",
+      "protected_events_shed": 0,
+      "brute_force_events_seen": 75,
+      "brute_force_events_retained": 75,
+      "total_requests_counted": 15490
+    },
+    "shedding_off": {
+      "arrival_eps": 1500,
+      "processor_capacity_eps_without_shedding": 500,
+      "events_received": 15567,
+      "events_lost_at_queue": 7561,
+      "events_shed": 0,
+      "events_processed_fully": 5320,
+      "throughput_eps": 500,
+      "latency_ms": {
+        "mean": 4126,
+        "p50": 4106,
+        "p95": 7001,
+        "p99": 7119,
+        "max": 7119
+      },
+      "max_load_level": "overload",
+      "protected_events_shed": 0,
+      "brute_force_events_seen": 50,
+      "brute_force_events_retained": 50,
+      "total_requests_counted": 5320
+    }
+  }
+}

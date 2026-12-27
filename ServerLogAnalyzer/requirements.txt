@@ -1,0 +1,6 @@
+streamlit>=1.50
+pandas>=2.1
+numpy>=1.24
+plotly>=5.18
+faker>=22.0
+pytest>=7.4

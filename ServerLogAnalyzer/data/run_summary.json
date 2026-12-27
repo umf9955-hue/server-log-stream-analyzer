@@ -1,0 +1,394 @@
+{
+  "status": {
+    "running": false,
+    "uptime_s": 7.062000000034459,
+    "load_level": "normal",
+    "load_level_int": 0,
+    "load_score": 0.0012316000647842884,
+    "stream_clock": 1797735370.59,
+    "active_scenarios": [
+      {
+        "kind": "brute_force",
+        "start_ts": 1797735366.9222054,
+        "end_ts": null,
+        "duration": 7.14,
+        "rate": 12.51,
+        "ips": [
+          "198.94.81.11"
+        ],
+        "target": "/login",
+        "emitted": 51,
+        "active": true
+      }
+    ],
+    "processing_errors": 0
+  },
+  "kpis": {
+    "total_requests": 397,
+    "rps_5s": 60.0,
+    "rps_60s": 51.42857142857143,
+    "peak_rps": 75.0,
+    "total_errors": 67,
+    "error_rate": 0.16876574307304787,
+    "server_errors": 3,
+    "failed_logins": 51,
+    "suspicious_ips": 1,
+    "alerts_total": 1,
+    "avg_rt_10s": 99.85320334261839,
+    "avg_rt_all": 101.16111111111111,
+    "p95_rt": 234.625
+  },
+  "trend": {
+    "direction": "warming up",
+    "slope_per_s": 0.0,
+    "change_pct": 0.0
+  },
+  "baseline": null,
+  "status_distribution": {
+    "200": 299,
+    "201": 6,
+    "301": 5,
+    "304": 20,
+    "400": 1,
+    "401": 46,
+    "403": 1,
+    "404": 11,
+    "429": 5,
+    "500": 1,
+    "503": 2
+  },
+  "class_distribution_60s": {
+    "2xx": 280,
+    "3xx": 23,
+    "4xx": 55,
+    "5xx": 2
+  },
+  "window_60s": {
+    "seconds": 7,
+    "requests": 360,
+    "c2": 280,
+    "c3": 23,
+    "c4": 55,
+    "c5": 2,
+    "failed_logins": 42,
+    "avg_rt_ms": 99.85320334261839,
+    "error_ratio": 0.15833333333333333,
+    "server_error_ratio": 0.005555555555555556
+  },
+  "failed_by_ip": [
+    {
+      "ip": "198.94.81.11",
+      "failed_logins": 39,
+      "last_seen": 1797735369.81
+    },
+    {
+      "ip": "213.178.133.142",
+      "failed_logins": 1,
+      "last_seen": 1797735363.952
+    }
+  ],
+  "suspicious": [
+    {
+      "ip": "198.94.81.11",
+      "score": 8,
+      "reasons": [
+        "failed_logins",
+        "request_rate_outlier"
+      ],
+      "failed_logins": 39,
+      "suspicious_hits": 0,
+      "distinct_paths": 0,
+      "probes_403_404": 0,
+      "requests_10s": 39,
+      "last_seen": 1797735369.81
+    }
+  ],
+  "top_ips": [
+    {
+      "ip": "198.94.81.11",
+      "requests_10s": 50,
+      "share": 0.1259,
+      "suspicious": true
+    },
+    {
+      "ip": "30.143.186.232",
+      "requests_10s": 5,
+      "share": 0.0126,
+      "suspicious": false
+    },
+    {
+      "ip": "150.201.235.92",
+      "requests_10s": 5,
+      "share": 0.0126,
+      "suspicious": false
+    },
+    {
+      "ip": "134.53.228.175",
+      "requests_10s": 5,
+      "share": 0.0126,
+      "suspicious": false
+    },
+    {
+      "ip": "128.79.225.75",
+      "requests_10s": 4,
+      "share": 0.0101,
+      "suspicious": false
+    },
+    {
+      "ip": "204.208.220.11",
+      "requests_10s": 4,
+      "share": 0.0101,
+      "suspicious": false
+    },
+    {
+      "ip": "174.55.154.115",
+      "requests_10s": 4,
+      "share": 0.0101,
+      "suspicious": false
+    },
+    {
+      "ip": "190.218.192.30",
+      "requests_10s": 3,
+      "share": 0.0076,
+      "suspicious": false
+    },
+    {
+      "ip": "191.236.219.37",
+      "requests_10s": 3,
+      "share": 0.0076,
+      "suspicious": false
+    },
+    {
+      "ip": "149.253.148.205",
+      "requests_10s": 3,
+      "share": 0.0076,
+      "suspicious": false
+    }
+  ],
+  "error_routes": [
+    {
+      "route": "/",
+      "server_errors": 1,
+      "share": 0.333
+    },
+    {
+      "route": "/cart",
+      "server_errors": 1,
+      "share": 0.333
+    },
+    {
+      "route": "/home",
+      "server_errors": 1,
+      "share": 0.333
+    }
+  ],
+  "alert_stats": {
+    "total": 1,
+    "by_type": {
+      "failed_logins": 1
+    },
+    "by_severity": {
+      "high": 1
+    }
+  },
+  "pipeline": {
+    "generated": 402,
+    "ingestion": {
+      "received": 402,
+      "accepted": 402,
+      "overflow": 0,
+      "depth": 0,
+      "capacity": 20000,
+      "fill_ratio": 0.0,
+      "peak_depth": 10
+    },
+    "etl": {
+      "received": 402,
+      "valid": 397,
+      "repaired": 2,
+      "rejected": 5,
+      "reject_reasons": {
+        "invalid_ip": 1,
+        "invalid_method": 2,
+        "missing_ip": 1,
+        "missing_status": 1
+      },
+      "repair_counts": {
+        "timestamp_imputed": 1,
+        "response_time_negative": 1
+      },
+      "timestamp_formats": {
+        "epoch": 17,
+        "iso": 362,
+        "apache": 17,
+        "invalid": 1
+      },
+      "valid_ratio": 0.9876
+    },
+    "quarantine": [
+      {
+        "reason": "missing_status",
+        "record": "{'event_id': 'evt-000000348', 'timestamp': '2026-12-20T02:56:09.806+00:00', 'ip': '222.154.3.126', 'method': 'HEAD', 'endpoint': '/health', 'status': None, 'response_time_ms': 4.4, 'user_agent': 'Mozilla/5.0 (Windows; U; Windows NT 10.0) Ap"
+      },
+      {
+        "reason": "missing_ip",
+        "record": "{'event_id': 'evt-000000328', 'timestamp': '2026-12-20T02:56:09.396+00:00', 'ip': None, 'method': 'GET', 'endpoint': '/home', 'status': 200, 'response_time_ms': 66.2, 'user_agent': 'Opera/9.90.(X11; Linux i686; lg-UG) Presto/2.9.176 Version"
+      },
+      {
+        "reason": "invalid_method",
+        "record": "{'event_id': 'evt-000000327', 'timestamp': '2026-12-20T02:56:09.367+00:00', 'ip': '198.94.81.11', 'method': 'FETCH', 'endpoint': '/login', 'status': 401, 'response_time_ms': 119.5, 'user_agent': 'curl/8.4.0', 'username': 'guest', '_truth': "
+      },
+      {
+        "reason": "invalid_method",
+        "record": "{'event_id': 'evt-000000160', 'timestamp': '2026-12-20T02:56:06.713+00:00', 'ip': '213.120.220.137', 'method': 'FETCH', 'endpoint': '/home', 'status': 200, 'response_time_ms': 129.6, 'user_agent': 'Opera/8.53.(X11; Linux x86_64; cmn-TW) Pre"
+      },
+      {
+        "reason": "invalid_ip",
+        "record": "{'event_id': 'evt-000000149', 'timestamp': '2026-12-20T02:56:06.535+00:00', 'ip': '256.1.1.1', 'method': 'GET', 'endpoint': '/home', 'status': 200, 'response_time_ms': 52.8, 'user_agent': 'Mozilla/5.0 (compatible; MSIE 6.0; Windows NT 4.0; "
+      }
+    ],
+    "sampling": {
+      "bernoulli_p": 0.05,
+      "bernoulli_seen": 397,
+      "bernoulli_sampled": 19,
+      "bernoulli_estimated_total": 380,
+      "reservoir_k": 500,
+      "reservoir_size": 397,
+      "reservoir_seen": 397,
+      "reservoir_error_rate": 0.16876574307304787,
+      "reservoir_error_margin": 0.0,
+      "exact_total": 397,
+      "exact_error_rate": 0.16876574307304787
+    },
+    "filtering": {
+      "evaluated": 397,
+      "by_tag": {
+        "client_error": 64,
+        "server_error": 3,
+        "failed_login": 51
+      },
+      "by_category": {
+        "routine": 330,
+        "client_error": 13,
+        "server_error": 3,
+        "auth_failure": 51
+      },
+      "by_priority": {
+        "critical": 51,
+        "high": 3,
+        "normal": 13,
+        "low": 330
+      }
+    },
+    "shedding": {
+      "enabled": true,
+      "offered": 397,
+      "kept": 397,
+      "shed": 0,
+      "kept_by_priority": {
+        "critical": 51,
+        "high": 3,
+        "normal": 13,
+        "low": 330
+      },
+      "shed_by_priority": {
+        "critical": 0,
+        "high": 0,
+        "normal": 0,
+        "low": 0
+      },
+      "shed_by_level": {},
+      "protected_events_shed": 0
+    },
+    "load_transitions": [],
+    "max_load_level": "normal",
+    "storage": {
+      "logs": {
+        "enabled": true,
+        "path": "C:\\Users\\lenovo\\Desktop\\big09\\ServerLogAnalyzer\\data\\processed_logs.csv",
+        "rows_in_file": 83,
+        "rotations": 0,
+        "stored_flagged": 67,
+        "stored_sampled": 16,
+        "discarded_routine": 314,
+        "pending": 0,
+        "max_rows": 20000
+      },
+      "alerts": {
+        "path": "C:\\Users\\lenovo\\Desktop\\big09\\ServerLogAnalyzer\\data\\alerts.json",
+        "alerts_in_file": 1,
+        "alerts_written": 1
+      }
+    },
+    "truth_retention": {
+      "brute_force": {
+        "seen": 50,
+        "retained": 50
+      },
+      "normal": {
+        "seen": 347,
+        "retained": 347
+      }
+    }
+  },
+  "performance": {
+    "throughput_eps_5s": 63.2,
+    "peak_throughput_eps": 69.0,
+    "capacity_eps": 10843.704992667668,
+    "latency_ms": {
+      "mean": 0.8390375661469106,
+      "p50": 0.4010999691672623,
+      "p95": 3.5164000000804663,
+      "p99": 8.29549995251,
+      "max": 14.565200079232454
+    },
+    "batch_avg_size": 3.688073394495413,
+    "batch_avg_ms": 0.34011192641161175,
+    "batches": 109,
+    "us_per_event": 92.2194029325017,
+    "stage_us_per_event": {
+      "etl": 36.48830845771144,
+      "sampling": 2.293283582089552,
+      "filtering": 7.616169154228856,
+      "analytics": 7.912686567164179,
+      "storage": 1.33681592039801
+    }
+  },
+  "detection": {
+    "scenarios": [
+      {
+        "kind": "brute_force",
+        "start_ts": 1797735366.9222054,
+        "end_ts": null,
+        "events": 51,
+        "ips": [
+          "198.94.81.11"
+        ],
+        "state": "in progress",
+        "detected": true,
+        "delay_s": 0.94,
+        "alert_types": [
+          "failed_logins"
+        ]
+      }
+    ],
+    "attacks_evaluated": 0,
+    "attacks_detected": 0,
+    "recall": null,
+    "mean_delay_s": null,
+    "max_delay_s": null,
+    "attack_alerts": 1,
+    "true_positive_alerts": 1,
+    "false_positive_alerts": 0,
+    "precision": 1.0,
+    "false_positive_ips": []
+  },
+  "controls": {
+    "events_per_second": 50.0,
+    "anomalies_per_minute": 2.0,
+    "dirty_record_ratio": 0.02,
+    "simulated_cost_us": 0.0,
+    "shedding_enabled": true
+  },
+  "written_at": "2026-12-20T07:56:10"
+}
